@@ -1,0 +1,224 @@
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --glass-border-hover: rgba(255, 255, 255, 0.35);
+    --text-white: #ffffff;
+    --text-dim: #cbd5e1;
+    --accent-blue: #38bdf8;
+    --accent-purple: #c084fc;
+    --accent-green: #4ade80;
+    --accent-orange: #fb923c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top left, #1e293b, #0f172a);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: var(--text-white);
+}
+
+.dashboard {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 1100px;
+    padding: 40px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.header h1 {
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header h1 i {
+    color: var(--accent-blue);
+    filter: drop-shadow(0 0 8px var(--accent-blue));
+}
+
+.filter-wrapper {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 10px 18px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+}
+
+select {
+    background: transparent;
+    border: none;
+    color: white;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+select option {
+    background: #0f172a;
+    color: white;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 30px 20px;
+    width: 100%;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+
+.card:hover {
+    background: rgba(104, 3, 3, 0.6);
+    transform: translateY(-5px);
+    border-color: var(--glass-border-hover);
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    border: 2px solid transparent;
+}
+
+.users-card .icon-circle { border-color: var(--accent-blue); color: var(--accent-blue); box-shadow: 0 0 15px rgba(56, 189, 248, 0.3); }
+.products-card .icon-circle { border-color: var(--accent-orange); color: var(--accent-orange); box-shadow: 0 0 15px rgba(251, 146, 60, 0.3); }
+.orders-card .icon-circle { border-color: var(--accent-purple); color: var(--accent-purple); box-shadow: 0 0 15px rgba(192, 132, 252, 0.3); }
+.revenue-card .icon-circle { border-color: var(--accent-green); color: var(--accent-green); box-shadow: 0 0 15px rgba(74, 222, 128, 0.3); }
+
+.card h3 {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    font-weight: 500;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card p {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+    -webkit-background-clip: text;
+}
+
+.footer-tag {
+    margin-top: 40px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 17px;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+
+@media (max-width: 600px) {
+    .dashboard {
+        padding: 22px 18px;
+        border-radius: 18px;
+    }
+
+    .header {
+        gap: 15px;
+    }
+
+    .header h1 {
+        font-size: 1.4rem;
+    }
+
+    .filter-wrapper {
+        padding: 8px 14px;
+        border-radius: 10px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+    }
+
+    .card {
+        padding: 24px 16px;
+        border-radius: 18px;
+    }
+
+    .icon-circle {
+        width: 48px;
+        height: 48px;
+        font-size: 1.15rem;
+    }
+
+    .card h3 {
+        font-size: 0.8rem;
+        margin-bottom: 8px;
+    }
+
+    .card p {
+        font-size: 1.9rem;
+    }
+
+    .footer-tag {
+        font-size: 15px;
+        margin-top: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 1.3rem;
+    }
+
+    .filter-wrapper {
+        width: 100%;
+        justify-content: center;
+    }
+
+    select {
+        font-size: 0.85rem;
+    }
+
+    .card h3 {
+        font-size: 0.75rem;
+    }
+
+    .card p {
+        font-size: 1.7rem;
+    }
+}
